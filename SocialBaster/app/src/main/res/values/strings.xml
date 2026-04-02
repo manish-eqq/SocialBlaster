@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Social Blaster</string>
+    <string name="default_notification_channel_id">social_blaster_campaigns</string>
+    <string name="default_notification_channel_name">Campaign Notifications</string>
+</resources>

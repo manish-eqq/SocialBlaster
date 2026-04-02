@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Top horizontal line -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/primary" />
+            <size
+                android:width="24dp"
+                android:height="4dp" />
+        </shape>
+    </item>
+    <!-- Left vertical line -->
+    <item android:top="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/primary" />
+            <size
+                android:width="4dp"
+                android:height="24dp" />
+        </shape>
+    </item>
+</layer-list>

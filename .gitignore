@@ -1,0 +1,49 @@
+# Gradle / Android build outputs
+.gradle/
+**/build/
+
+# Local SDK path (machine-specific)
+local.properties
+**/local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.kotlin/
+
+# NDK / CMake
+.externalNativeBuild/
+.cxx/
+*.externalNativeBuild
+
+# Captures / profiling
+captures/
+*.hprof
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets — do not commit
+**/google-services.json
+google-services.json
+*.jks
+*.keystore
+
+# Local release output (often contains signed APK/AAB)
+**/app/release/
+
+# Packaged artifacts (often large / reproducible from source)
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Fastlane (if added later)
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/screenshots/**/*.png
+**/fastlane/test_output
