@@ -227,6 +227,8 @@ object DeviceManager {
                         SharedPreferencesHelper.setDeviceVerified(context, device.isVerified)
                         SharedPreferencesHelper.setDeviceActive(context, device.isActive)
                         SharedPreferencesHelper.setFcmToken(context, fcmToken)
+                        // CampaignDetailActivity (and legacy checks) use this flag; validate-only flow must set it.
+                        SharedPreferencesHelper.setDeviceRegistered(context, true)
                         Log.d(TAG, "Device auto-registered during validation: ${device.id}")
                     }
                     

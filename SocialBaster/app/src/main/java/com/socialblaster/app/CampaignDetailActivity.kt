@@ -369,8 +369,16 @@ class CampaignDetailActivity : AppCompatActivity() {
      * This ensures device is ready before user tries to mark task complete
      */
     private fun checkAndRegisterDevice() {
-        val isRegistered = SharedPreferencesHelper.isDeviceRegistered(this)
+        val apiKey = SharedPreferencesHelper.getApiKey(this)
         val deviceId = SharedPreferencesHelper.getDeviceId(this)
+        var isRegistered = SharedPreferencesHelper.isDeviceRegistered(this)
+        // Validate & register flow saves device_id via DeviceManager but historically did not set
+        // device_registered; heal prefs so we do not call /api/devices/register/ again (often fails / confuses UX).
+        if (!isRegistered && apiKey.isNotEmpty() && deviceId.isNotEmpty()) {
+            SharedPreferencesHelper.setDeviceRegistered(this, true)
+            isRegistered = true
+            Log.d(TAG, "📱 Healed device_registered flag (api_key + device_id present from validate flow)")
+        }
         
         Log.d(TAG, "📱 Checking device registration...")
         Log.d(TAG, "   Is Registered: $isRegistered")
